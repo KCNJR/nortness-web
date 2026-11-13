@@ -560,6 +560,80 @@
       }
       .floating-player { display: none; }
     }
+  
+    /* Testimonials */
+    .testimonials-wrap {
+      overflow-x: auto;
+      display: flex;
+      gap: 24px;
+      padding-bottom: 24px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    
+    .testimonials-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .review-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      min-width: 380px;
+      max-width: 380px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .review-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+    
+    .review-author {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--brass-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .stars {
+      color: var(--brass);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+  
+    /* Image Injections */
+    .portrait-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+    .pillar-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .album-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
   </style>
 </head>
 <body>
@@ -598,13 +672,7 @@
 
     <!-- Portrait Card -->
     <div class="portrait-card">
-      <div class="portrait-placeholder">
-        <div class="icon">🎷</div>
-        <div style="font-family: var(--font-serif); font-size: 1.4rem;">Kevin Nortness</div>
-        <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--brass); margin-top: 6px;">
-          Tenor Saxophone • Trumpet • Bass Clarinet • Piano • Bass
-        </div>
-      </div>
+      <img src="photo-assets/headshot.jpg" class="portrait-img" alt="Kevin Nortness">
       <div class="portrait-overlay">
         <span class="portrait-tag">● Accepting Students</span>
         <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">Seattle &amp; Mercer Island</span>
@@ -625,6 +693,7 @@
       <div class="pillar-card">
         <div class="pillar-label">Performer &amp; Arts Advocate</div>
         <h3 class="pillar-heading">Stage, Studio &amp; Community</h3>
+        <img src="photo-assets/Image.jpg" class="pillar-img" alt="Kevin performing on upright bass">
         <p class="pillar-text">
           Active in the Seattle arts landscape since 1993. Experienced composer and arranger for theater, dance, film, and chamber ensembles. Executive Director of <strong>Sustainable Music Northwest</strong>, championing fair musician compensation and live public performances.
         </p>
@@ -640,6 +709,7 @@
       <div class="pillar-card">
         <div class="pillar-label">Private Music Educator</div>
         <h3 class="pillar-heading">Collaborative In-Home Mentorship</h3>
+        <img src="photo-assets/IMG_4057.jpg" class="pillar-img" alt="Kevin teaching piano and saxophone">
         <p class="pillar-text">
           Rather than isolated drills, lessons are conducted from the piano to provide real harmonic context and collaborative feedback. Former instructor at Seattle Drum School and founder of the Orbit youth band program.
         </p>
@@ -664,7 +734,7 @@
 
     <div class="albums-grid">
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🎭</span></div>
+        <img src="photo-assets/71032676_10157998052927137_8132136982856859648_o 2.jpg" class="album-img" alt="Kevin playing bass clarinet">
         <div class="album-details">
           <span class="album-artist">Degenerate Art Ensemble</span>
           <h4 class="album-title">Look-Away Popeye</h4>
@@ -673,7 +743,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🎨</span></div>
+        <img src="photo-assets/rs.jpg" class="album-img" alt="Razor Stitch">
         <div class="album-details">
           <span class="album-artist">Degenerate Art Ensemble</span>
           <h4 class="album-title">Razor Stitch</h4>
@@ -682,7 +752,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🌸</span></div>
+        <img src="photo-assets/71032676_10157998052927137_8132136982856859648_o.jpg" class="album-img" alt="Degenerate Art Ensemble Performance">
         <div class="album-details">
           <span class="album-artist">Degenerate Art Ensemble</span>
           <h4 class="album-title">Skeleton Flower</h4>
@@ -691,7 +761,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🦅</span></div>
+        <img src="photo-assets/cuckoo.jpg" class="album-img" alt="Cuckoo Crow">
         <div class="album-details">
           <span class="album-artist">Degenerate Art Ensemble</span>
           <h4 class="album-title">Cuckoo Crow</h4>
@@ -700,7 +770,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🦁</span></div>
+        <img src="photo-assets/sld.jpg" class="album-img" alt="SCREAM! LionDogs">
         <div class="album-details">
           <span class="album-artist">Degenerate Art Ensemble</span>
           <h4 class="album-title">SCREAM! LionDogs</h4>
@@ -709,7 +779,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🏙️</span></div>
+        <img src="photo-assets/metro.jpg" class="album-img" alt="Metropolis">
         <div class="album-details">
           <span class="album-artist">Young Composers Collective</span>
           <h4 class="album-title">Metropolis</h4>
@@ -718,7 +788,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">⚡</span></div>
+        <img src="photo-assets/ks.jpg" class="album-img" alt="Fucc the I.N.S.">
         <div class="album-details">
           <span class="album-artist">Kultur Shock</span>
           <h4 class="album-title">Fucc the I.N.S.</h4>
@@ -727,7 +797,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🚗</span></div>
+        <img src="photo-assets/jz.jpg" class="album-img" alt="Jamczar">
         <div class="album-details">
           <span class="album-artist">Reed Hadley</span>
           <h4 class="album-title">Jamczar</h4>
@@ -736,7 +806,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🎷</span></div>
+        <img src="photo-assets/puls.jpg" class="album-img" alt="West Seattle Soul / Soul Makossa">
         <div class="album-details">
           <span class="album-artist">The Pulsations</span>
           <h4 class="album-title">West Seattle Soul / Soul Makossa</h4>
@@ -745,7 +815,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🐙</span></div>
+        <img src="photo-assets/bk.jpg" class="album-img" alt="Live at the Skylark">
         <div class="album-details">
           <span class="album-artist">Battlestar Kalakala</span>
           <h4 class="album-title">Live at the Skylark</h4>
@@ -754,7 +824,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🌾</span></div>
+        <img src="photo-assets/gg.jpg" class="album-img" alt="The Gadgie Gambit">
         <div class="album-details">
           <span class="album-artist">The Gadgie Gambit</span>
           <h4 class="album-title">The Gadgie Gambit</h4>
@@ -763,7 +833,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🎈</span></div>
+        <img src="photo-assets/bshnork.jpg" class="album-img" alt="B'shnorkestra">
         <div class="album-details">
           <span class="album-artist">B'shnorkestra</span>
           <h4 class="album-title">Global Concertos (Live)</h4>
@@ -772,7 +842,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">📻</span></div>
+        <img src="photo-assets/kissy.jpg" class="album-img" alt="Live on Sonarchy Radio">
         <div class="album-details">
           <span class="album-artist">Nortness / Schiefelbein / Gebhart</span>
           <h4 class="album-title">Live on Sonarchy Radio</h4>
@@ -781,7 +851,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">🎺</span></div>
+        <img src="photo-assets/ota.jpg" class="album-img" alt="Ōta-prōta Vol. 2">
         <div class="album-details">
           <span class="album-artist">Ōta-prōta</span>
           <h4 class="album-title">Ōta-prōta Vol. 2</h4>
@@ -790,7 +860,7 @@
       </div>
 
       <div class="album-card">
-        <div class="album-cover-placeholder"><span style="font-size:2rem">〰️</span></div>
+        <img src="photo-assets/66583875_2293649734037267_3991470591738642432_n.jpg" class="album-img" alt="Live Horn Section">
         <div class="album-details">
           <span class="album-artist">The Oscillators</span>
           <h4 class="album-title">The Oscillators</h4>
@@ -848,6 +918,68 @@
         Kevin is currently prioritizing private instruction and community arts leadership with Sustainable Music Northwest.
       </p>
       <a href="mailto:kcnortness@gmail.com?subject=Booking%20Inquiry" class="btn btn-outline">Performance / Booking Inquiry</a>
+    </div>
+  </section>
+
+  
+  <!-- Testimonials -->
+  <section class="container" id="reviews">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow">Student & Parent Feedback</div>
+        <h2 class="section-title">Community Reviews</h2>
+      </div>
+    </div>
+    
+    <div class="testimonials-wrap">
+      <!-- Card 1 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Kevin was a fantastic clarinet teacher for our beginner 5th grader, setting her up for success in band by building her confidence and teaching her a strong foundation."</p>
+        <span class="review-author">— Chelsea C.</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"He always finds piano music for songs my son wants to learn and is very positive and encouraging. He's helped him progress while following his lead on interests."</p>
+        <span class="review-author">— Nina C.</span>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Very reliable and skilled. He really helped her improve her playing for the marching band last year and she asked to continue lessons again this year."</p>
+        <span class="review-author">— Jennifer L.</span>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"It is a pleasure having Kevin in our home - my husband and I enjoy listening to their jam sessions and our daughter looks forward to her lessons! Highly recommend!!"</p>
+        <span class="review-author">— Mary C.</span>
+      </div>
+      
+      <!-- Card 5 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"His calm voice and demeanor has been perfect for my son who had NEVER cared for music and struggled with music class in school! Son has made amazing progress within a short time."</p>
+        <span class="review-author">— Mia K.</span>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Kevin teaches two different horns to my two kids, and is part of why they love playing music! He is a skilled teacher, always meeting them where they're at on a given day."</p>
+        <span class="review-author">— Nick W.</span>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Kevin is a terrific music teacher! Easy-going and patient, he also introduces jazz and improvisation into lessons, which is something new to me in music lessons."</p>
+        <span class="review-author">— Grete P.</span>
+      </div>
     </div>
   </section>
 
