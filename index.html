@@ -1,1057 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kevin Nortness — Musician, Composer & Educator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #090b0e;
-      --bg-surface: #12161f;
-      --bg-card: #181d28;
-      --bg-elevated: #222938;
-      --text-main: #f5f4ef;
-      --text-muted: #9ba1a8;
-      --text-subtle: #636a75;
-      --brass: #d4a359;
-      --brass-bright: #ebbf78;
-      --brass-glow: rgba(212, 163, 89, 0.16);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-brass: rgba(212, 163, 89, 0.35);
-      --font-serif: 'Fraunces', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-mono: 'Space Grotesk', monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 90px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: rgba(9, 11, 14, 0.9);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 400;
-      color: var(--text-main);
-      letter-spacing: 0.01em;
-    }
-
-    .brand-role {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--brass);
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      align-items: center;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover { color: var(--brass-bright); }
-
-    .btn-nav-cta {
-      background: var(--brass);
-      color: #0c0e12 !important;
-      font-weight: 600 !important;
-      padding: 9px 22px;
-      border-radius: 999px;
-      transition: all 0.2s ease !important;
-    }
-
-    .btn-nav-cta:hover {
-      background: var(--brass-bright) !important;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 18px rgba(212, 163, 89, 0.35);
-    }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 80px 0 90px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 50px;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--brass);
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--brass);
-    }
-
-    h1.hero-headline {
-      font-family: var(--font-serif);
-      font-size: 3.4rem;
-      font-weight: 300;
-      line-height: 1.15;
-      margin-bottom: 24px;
-      letter-spacing: -0.015em;
-    }
-
-    h1.hero-headline em {
-      font-style: italic;
-      color: var(--brass-bright);
-    }
-
-    .hero-bio {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 34px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      border-radius: 8px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      font-family: var(--font-sans);
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--brass);
-      color: #0a0c10;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: var(--brass-bright);
-      box-shadow: 0 6px 20px rgba(212, 163, 89, 0.35);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border-color: var(--border);
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--brass);
-      color: var(--brass-bright);
-      background: rgba(212, 163, 89, 0.05);
-    }
-
-    /* Portrait Frame */
-    .portrait-card {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-brass);
-      background: var(--bg-surface);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
-      position: relative;
-    }
-
-    .portrait-placeholder {
-      height: 480px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 40%, #1f2735 0%, #0d1017 100%);
-      padding: 40px;
-      text-align: center;
-    }
-
-    .portrait-placeholder .icon {
-      font-size: 4rem;
-      margin-bottom: 16px;
-    }
-
-    .portrait-overlay {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 24px;
-      background: linear-gradient(180deg, transparent 0%, rgba(9, 11, 14, 0.95) 85%);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    .portrait-tag {
-      background: rgba(24, 29, 40, 0.9);
-      border: 1px solid var(--border-brass);
-      backdrop-filter: blur(8px);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      color: var(--brass-bright);
-    }
-
-    /* Sections */
-    section {
-      padding: 90px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      margin-bottom: 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: 2.3rem;
-      font-weight: 300;
-      letter-spacing: -0.01em;
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      max-width: 520px;
-      font-size: 0.95rem;
-    }
-
-    /* Dual Pillars */
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-
-    .pillar-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 44px;
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .pillar-card:hover {
-      border-color: var(--border-brass);
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(0,0,0,0.4);
-    }
-
-    .pillar-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--brass);
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      margin-bottom: 14px;
-    }
-
-    .pillar-heading {
-      font-family: var(--font-serif);
-      font-size: 1.85rem;
-      font-weight: 300;
-      margin-bottom: 16px;
-    }
-
-    .pillar-text {
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 26px;
-      font-size: 0.95rem;
-    }
-
-    .instrument-pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .inst-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 5px 12px;
-      border-radius: 6px;
-    }
-
-    /* Discography Grid */
-    .albums-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 26px;
-    }
-
-    .album-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .album-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--brass);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .album-cover-placeholder {
-      width: 100%;
-      aspect-ratio: 1;
-      background: radial-gradient(circle, #202735 0%, #0e121a 80%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-      padding: 20px;
-      text-align: center;
-    }
-
-    .album-details {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .album-artist {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--brass);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 4px;
-    }
-
-    .album-title {
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 400;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .album-credits {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    /* Tuition */
-    .pricing-wrap {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 30px;
-    }
-
-    .rate-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 44px;
-      position: relative;
-    }
-
-    .rate-card.primary {
-      border-color: var(--brass);
-      background: linear-gradient(180deg, #18202d 0%, #121620 100%);
-      box-shadow: 0 16px 36px rgba(212, 163, 89, 0.08);
-    }
-
-    .primary-badge {
-      position: absolute;
-      top: -12px;
-      right: 32px;
-      background: var(--brass);
-      color: #0a0c10;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .rate-price {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin: 16px 0 24px;
-    }
-
-    .big-num {
-      font-family: var(--font-serif);
-      font-size: 3.5rem;
-      line-height: 1;
-      color: var(--brass-bright);
-    }
-
-    .rate-sub {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-family: var(--font-mono);
-    }
-
-    .rate-list {
-      list-style: none;
-      margin-bottom: 32px;
-    }
-
-    .rate-list li {
-      padding: 10px 0;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .rate-list li strong { color: var(--text-main); }
-    .check-mark { color: var(--brass); font-weight: bold; }
-
-    /* Intake Layout */
-    .intake-layout {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 56px;
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 50px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .form-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .form-cell.full { grid-column: span 2; }
-
-    label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    input, select, textarea {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 13px 16px;
-      border-radius: 8px;
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--brass);
-      box-shadow: 0 0 0 3px var(--brass-glow);
-    }
-
-    /* Floating Player */
-    .floating-player {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(14, 18, 25, 0.96);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border-brass);
-      padding: 12px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-    }
-
-    @media (max-width: 960px) {
-      .hero, .pillar-grid, .pricing-wrap, .intake-layout {
-        grid-template-columns: 1fr;
-      }
-      .floating-player { display: none; }
-    }
-  
-    /* Testimonials */
-    .testimonials-wrap {
-      overflow-x: auto;
-      display: flex;
-      gap: 24px;
-      padding-bottom: 24px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    
-    .testimonials-wrap::-webkit-scrollbar {
-      display: none;
-    }
-    
-    .review-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      min-width: 380px;
-      max-width: 380px;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .review-text {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      font-style: italic;
-      margin-bottom: 24px;
-      flex-grow: 1;
-    }
-    
-    .review-author {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--brass-bright);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    
-    .stars {
-      color: var(--brass);
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-      letter-spacing: 2px;
-    }
-
-  
-    /* Image Injections */
-    .portrait-img {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-      display: block;
-    }
-    .pillar-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
-    }
-    .album-img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin Nortness, Seattle musician and teacher</title>
+<meta name="claude:search" content="Personal website of Kevin Nortness, a Seattle saxophonist and multi-instrumentalist. Visitors can ask about booking a band or private in-home music lessons, read reviews, browse recordings and read his bio. Dark brick, burgundy check and brass look, with a large portrait.">
+<meta name="description" content="Kevin Nortness is a Seattle saxophonist, bassist and music teacher. Book a band for your event, or ask about private in-home lessons in Seattle and Mercer Island.">
+<meta property="og:title" content="Kevin Nortness, Seattle musician and teacher">
+<meta property="og:description" content="Live bands for events, and private in-home music lessons in Seattle and Mercer Island.">
+<meta property="og:image" content="https://nortness.com/photos/kevin-nortness.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Colours come from the portrait: brick shadow, the burgundy check shirt, raw brass */
+:root{color-scheme:dark;--brick:#160d0c;--wine:#431024;--wine-deep:#2f0a19;--brass:#dba645;--shirt:#ece8ee;--ink:#2a0c17;--soft:#cdbfc4;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--brick);color:var(--shirt);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:24px}
+p{margin:0;max-width:62ch}a{color:inherit}img{display:block;max-width:100%}
+.in{max-width:1240px;margin:auto;padding:clamp(64px,9vw,120px) var(--gut)}
+.pale{background:var(--shirt);color:var(--ink)}
+.wine{background:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;font:600 17px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;border:2px solid var(--brass);background:var(--brass);color:var(--ink);cursor:pointer}
+.btn:hover{background:#efbf66;border-color:#efbf66}
+.btn.line{background:none;color:inherit;border-color:currentColor}.btn.line:hover{background:var(--shirt);color:var(--ink);border-color:var(--shirt)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}.pale :focus-visible{outline-color:var(--wine)}
+/* The shirt's check, as a woven strip */
+.check{height:44px;background-color:#3a0d1f;background-image:linear-gradient(90deg,transparent 14px,#cfc6d6aa 14px 15px,transparent 15px 17px,#cfc6d6aa 17px 18px,transparent 18px),linear-gradient(transparent 14px,#cfc6d6aa 14px 15px,transparent 15px 17px,#cfc6d6aa 17px 18px,transparent 18px);background-size:22px 22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav>
-    <a href="#hero" class="brand">
-      <span class="brand-name">Kevin Nortness</span>
-      <span class="brand-role">Musician • Arranger • Educator</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#about">Bio</a></li>
-      <li><a href="#music">Discography</a></li>
-      <li><a href="#tuition">Tuition</a></li>
-      <li><a href="#calendar">Calendar</a></li>
-      <li><a href="#enroll" class="btn-nav-cta">Enroll ($65)</a></li>
-    </ul>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--brick);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(var(--gut),calc((100vw - 1240px)/2 + var(--gut)));min-height:64px}
+.top b{font:400 21px "Young Serif",Georgia,serif}.top a{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.top nav{display:flex;gap:clamp(16px,2.4vw,34px)}.top nav a:hover{color:var(--brass)}
+@media(max-width:700px){.top nav a:not(.keep){display:none}.top b{font-size:18px}.top nav{gap:14px;font-size:15px}}@media(max-width:379px){.top nav a:last-child{display:none}}
+</style>
+<header class="top">
+  <a href="#top"><b>Kevin Nortness</b></a>
+  <nav aria-label="Main">
+    <a class="keep" href="#bands">Bands</a><a class="keep" href="#lessons">Lessons</a><a href="#recordings">Recordings</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a>
   </nav>
+</header>
 
-  <!-- Hero -->
-  <header class="hero container" id="hero">
+<main id="top">
+<style>
+.hero{display:grid;grid-template-columns:1fr minmax(0,50vw);min-height:min(calc(100svh - 64px),860px)}
+.hero .say{align-self:center;padding:48px 24px 48px max(var(--gut),calc((100vw - 1240px)/2 + var(--gut)))}
+.hero h1{font-size:clamp(46px,6.6vw,92px);line-height:.98}
+.hero p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin:24px 0 32px;max-width:32em;color:#e0d6da}
+.go{display:flex;flex-wrap:wrap;gap:14px}
+.hero .pic{position:relative}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+@media(max-width:800px){.hero{display:flex;flex-direction:column-reverse;min-height:0}.hero .say{align-self:stretch;padding:0 var(--gut) 44px;margin-top:-36px;position:relative}.hero .pic{height:min(56svh,118vw)}.hero img{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);object-position:50% 20%}.hero p{margin:16px 0 24px}.go .btn{flex:1 1 200px}}
+</style>
+<section class="hero">
+  <div class="say">
+    <h1>Kevin Nortness</h1>
+    <p>Saxophonist, bassist and music teacher in Seattle. Book one of my bands for your event, or start private lessons in your own home.</p>
+    <div class="go"><a class="btn" href="#contact" data-for="band">Book a band</a><a class="btn line" href="#contact" data-for="lessons">Ask about lessons</a></div>
+  </div>
+  <div class="pic"><img src="photos/kevin-nortness.jpg" width="1024" height="1536" alt="Kevin Nortness in black-framed glasses and a burgundy check shirt, holding his tenor saxophone in front of a brick wall"></div>
+</section>
+<div class="check" aria-hidden="true"></div>
+
+<style>
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:24px clamp(32px,6vw,90px);align-items:end;margin-bottom:48px}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center;padding:clamp(36px,5vw,64px) 0;border-top:2px solid #7a3550}
+.band h3{font-size:clamp(30px,3.8vw,46px)}.band p{margin:16px 0 24px}.band .kind{margin:12px 0 0;font-size:19px;color:var(--brass)}
+.band img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.band .art{aspect-ratio:1;max-width:520px}
+.band.words{align-items:start}.band.words p:first-child{margin-top:0}
+.pair{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:clamp(56px,7vw,88px)}.pair figure{margin:0}.pair img{width:100%;height:clamp(220px,30vw,400px);object-fit:cover}.pair figcaption{padding-top:10px;font-size:15px}
+
+@media(max-width:800px){.lead,.band,.pair{grid-template-columns:1fr}.lead{margin-bottom:32px}.band .pic1{order:-1}.band.words{gap:0}}
+</style>
+<section class="wine" id="bands"><div class="in">
+  <div class="lead">
+    <h2>Three bands to book</h2>
+    <p>A festival-size funk band, a jazz quartet and a duo for quieter rooms. Tell me the date, the place and the occasion, or call <a href="tel:+12064228926">(206) 422-8926</a>.</p>
+  </div>
+  <!-- BANDS: one <article> per band. To add a photo to The Beatnik Throwdown, copy the duo's layout. -->
+  <article class="band">
+    <img class="art" src="photos/battlestar-kalakala.jpg" alt="Cover of Live at the Skylark by Battlestar Kalakala: an octopus wearing a diving helmet">
     <div>
-      <div class="eyebrow">Seattle &amp; Mercer Island, WA</div>
-      <h1 class="hero-headline">
-        Sound with intention.<br>
-        <em>Music as dialogue.</em>
-      </h1>
-      <p class="hero-bio">
-        Multi-instrumentalist, composer, and educator with over 30 years in Seattle’s performance arts community. Former apprentice to jazz icon Andrew Hill and 15-year resident composer with Degenerate Art Ensemble. Providing private in-home lessons conducted directly from the piano.
-      </p>
-      <div class="hero-actions">
-        <a href="#enroll" class="btn btn-primary">Book In-Home Lesson ($65)</a>
-        <a href="#music" class="btn btn-outline">Explore Selected Works</a>
-      </div>
+      <h3>Battlestar Kalakala</h3>
+      <p class="kind">9 to 10 piece funk, soul and Afrobeat</p>
+      <p>Original, high-energy music built for party and festival stages. Everyone in the lineup is a seasoned Seattle musician, either a full-time professional or a gigging performer and music educator, and we have hours of tight, stage-ready material.</p>
+      <div class="go"><a class="btn" href="#contact" data-for="band" data-group="Battlestar Kalakala">Book Battlestar Kalakala</a><a class="btn line" href="https://battlestarkalakala.bandcamp.com/album/live-at-the-skylark">Hear the record</a></div>
+      <p style="margin-bottom:0">Photos and news are on <a href="https://www.facebook.com/BattlestarKalakala/">Facebook</a>.</p>
     </div>
-
-    <!-- Portrait Card -->
-    <div class="portrait-card">
-      <img src="photo-assets/headshot.jpg" class="portrait-img" alt="Kevin Nortness">
-      <div class="portrait-overlay">
-        <span class="portrait-tag">● Accepting Students</span>
-        <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">Seattle &amp; Mercer Island</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Dual Pillar -->
-  <section class="container" id="about">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">The Dual Discipline</div>
-        <h2 class="section-title">Artistry Grounded in Active Practice</h2>
-      </div>
-    </div>
-
-    <div class="pillar-grid">
-      <div class="pillar-card">
-        <div class="pillar-label">Performer &amp; Arts Advocate</div>
-        <h3 class="pillar-heading">Stage, Studio &amp; Community</h3>
-        <img src="photo-assets/Image.jpg" class="pillar-img" alt="Kevin performing on upright bass">
-        <p class="pillar-text">
-          Active in the Seattle arts landscape since 1993. Experienced composer and arranger for theater, dance, film, and chamber ensembles. Executive Director of <strong>Sustainable Music Northwest</strong>, championing fair musician compensation and live public performances.
-        </p>
-        <div class="instrument-pill-row">
-          <span class="inst-pill">Tenor &amp; Alto Sax</span>
-          <span class="inst-pill">Trumpet</span>
-          <span class="inst-pill">Bass Clarinet</span>
-          <span class="inst-pill">Acoustic Piano</span>
-          <span class="inst-pill">Electric Bass</span>
-        </div>
-      </div>
-
-      <div class="pillar-card">
-        <div class="pillar-label">Private Music Educator</div>
-        <h3 class="pillar-heading">Collaborative In-Home Mentorship</h3>
-        <img src="photo-assets/IMG_4057.JPG" class="pillar-img" alt="Kevin teaching piano and saxophone">
-        <p class="pillar-text">
-          Rather than isolated drills, lessons are conducted from the piano to provide real harmonic context and collaborative feedback. Former instructor at Seattle Drum School and founder of the Orbit youth band program.
-        </p>
-        <div class="instrument-pill-row">
-          <span class="inst-pill">Seattle In-Home</span>
-          <span class="inst-pill">Mercer Island</span>
-          <span class="inst-pill">Ages 8 to Adult</span>
-          <span class="inst-pill">Improvisation &amp; Auditions</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Complete 15 Releases -->
-  <section class="container" id="music">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">Selected Discography</div>
-        <h2 class="section-title">Recordings, Horn Credits &amp; Production</h2>
-      </div>
-    </div>
-
-    <div class="albums-grid">
-      <div class="album-card">
-        <img src="photo-assets/71032676_10157998052927137_8132136982856859648_o 2.jpg" class="album-img" alt="Kevin playing bass clarinet">
-        <div class="album-details">
-          <span class="album-artist">Degenerate Art Ensemble</span>
-          <h4 class="album-title">Look-Away Popeye</h4>
-          <p class="album-credits">Saxophone, Bass Clarinet, Co-Composer</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/rs.jpg" class="album-img" alt="Razor Stitch">
-        <div class="album-details">
-          <span class="album-artist">Degenerate Art Ensemble</span>
-          <h4 class="album-title">Razor Stitch</h4>
-          <p class="album-credits">Saxophone, Bass Clarinet, Co-Composer</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/71032676_10157998052927137_8132136982856859648_o.jpg" class="album-img" alt="Degenerate Art Ensemble Performance">
-        <div class="album-details">
-          <span class="album-artist">Degenerate Art Ensemble</span>
-          <h4 class="album-title">Skeleton Flower</h4>
-          <p class="album-credits">Saxophone, Bass Clarinet, Trumpet</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/cuckoo.jpg" class="album-img" alt="Cuckoo Crow">
-        <div class="album-details">
-          <span class="album-artist">Degenerate Art Ensemble</span>
-          <h4 class="album-title">Cuckoo Crow</h4>
-          <p class="album-credits">Saxophone, Bass Clarinet, Co-Composer</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/sld.jpg" class="album-img" alt="SCREAM! LionDogs">
-        <div class="album-details">
-          <span class="album-artist">Degenerate Art Ensemble</span>
-          <h4 class="album-title">SCREAM! LionDogs</h4>
-          <p class="album-credits">Saxophone</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/metro.jpg" class="album-img" alt="Metropolis">
-        <div class="album-details">
-          <span class="album-artist">Young Composers Collective</span>
-          <h4 class="album-title">Metropolis</h4>
-          <p class="album-credits">Bass Clarinet</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/ks.jpg" class="album-img" alt="Fucc the I.N.S.">
-        <div class="album-details">
-          <span class="album-artist">Kultur Shock</span>
-          <h4 class="album-title">Fucc the I.N.S.</h4>
-          <p class="album-credits">Saxophone</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/jz.jpg" class="album-img" alt="Jamczar">
-        <div class="album-details">
-          <span class="album-artist">Reed Hadley</span>
-          <h4 class="album-title">Jamczar</h4>
-          <p class="album-credits">Producer, Arranger, Audio Engineer, Sax, Bass, Keys, Clarinet</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/puls.jpg" class="album-img" alt="West Seattle Soul / Soul Makossa">
-        <div class="album-details">
-          <span class="album-artist">The Pulsations</span>
-          <h4 class="album-title">West Seattle Soul / Soul Makossa</h4>
-          <p class="album-credits">Saxophone, Arranger, Co-Composer</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/bk.jpg" class="album-img" alt="Live at the Skylark">
-        <div class="album-details">
-          <span class="album-artist">Battlestar Kalakala</span>
-          <h4 class="album-title">Live at the Skylark</h4>
-          <p class="album-credits">Saxophone, Composer, Arranger</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/gg.jpg" class="album-img" alt="The Gadgie Gambit">
-        <div class="album-details">
-          <span class="album-artist">The Gadgie Gambit</span>
-          <h4 class="album-title">The Gadgie Gambit</h4>
-          <p class="album-credits">Arranger, Producer, Sax, Bass Clarinet, Bass, Trumpet, Piano</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/bshnork.jpg" class="album-img" alt="B'shnorkestra">
-        <div class="album-details">
-          <span class="album-artist">B'shnorkestra</span>
-          <h4 class="album-title">Global Concertos (Live)</h4>
-          <p class="album-credits">Saxophone, Bass Clarinet</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/kissy.jpg" class="album-img" alt="Live on Sonarchy Radio">
-        <div class="album-details">
-          <span class="album-artist">Nortness / Schiefelbein / Gebhart</span>
-          <h4 class="album-title">Live on Sonarchy Radio</h4>
-          <p class="album-credits">Saxophone, Trio Improvisation</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/ota.jpg" class="album-img" alt="Ōta-prōta Vol. 2">
-        <div class="album-details">
-          <span class="album-artist">Ōta-prōta</span>
-          <h4 class="album-title">Ōta-prōta Vol. 2</h4>
-          <p class="album-credits">Trumpet</p>
-        </div>
-      </div>
-
-      <div class="album-card">
-        <img src="photo-assets/66583875_2293649734037267_3991470591738642432_n.jpg" class="album-img" alt="Live Horn Section">
-        <div class="album-details">
-          <span class="album-artist">The Oscillators</span>
-          <h4 class="album-title">The Oscillators</h4>
-          <p class="album-credits">Saxophone, Trumpet, Arranger, Co-Composer</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tuition -->
-  <section class="container" id="tuition">
-    <div class="pricing-wrap">
-      <div class="rate-card primary">
-        <div class="primary-badge">Confirmed In-Home Tuition</div>
-        <h3 style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 300;">Private In-Home Study</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Weekly lessons conducted in the comfort of your home.</p>
-        
-        <div class="rate-price">
-          <span class="big-num">$65</span>
-          <span class="rate-sub">/ 45-minute lesson</span>
-        </div>
-
-        <ul class="rate-list">
-          <li><span class="check-mark">✓</span> <strong>In-Home Travel Included:</strong> Seattle &amp; Mercer Island</li>
-          <li><span class="check-mark">✓</span> <strong>Instruments Taught:</strong> Sax, Trumpet, Clarinet, Piano, Bass</li>
-          <li><span class="check-mark">✓</span> <strong>Conducted at the Piano:</strong> Live harmonic accompaniment throughout</li>
-          <li><span class="check-mark">✓</span> <strong>Tailored Curriculum:</strong> Auditions, reading, jazz improvisation</li>
-        </ul>
-
-        <a href="#enroll" class="btn btn-primary" style="width: 100%; justify-content: center;">Sign Up for Lessons</a>
-      </div>
-
-      <div class="rate-card">
-        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 300; margin-bottom: 12px;">Service Area &amp; Policies</h3>
-        <ul class="rate-list">
-          <li><strong>Service Region:</strong> Seattle &amp; Mercer Island</li>
-          <li><strong>Rescheduling:</strong> 24 hours advance notice appreciated</li>
-          <li><strong>Rental Guidance:</strong> Mouthpieces, reeds, and instruments</li>
-          <li><strong>Payment:</strong> Venmo, Zelle, check, or cash</li>
-        </ul>
-        <div style="margin-top: 32px; padding: 20px; background: var(--bg-card); border-radius: 10px;">
-          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brass); text-transform: uppercase;">Direct Contact</div>
-          <div style="font-size: 0.9rem; color: #fff; margin-top: 4px;">kcnortness@gmail.com • (206) 422-8926</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Calendar Notice -->
-  <section class="container" id="calendar">
-    <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 44px; text-align: center; max-width: 760px; margin: 0 auto;">
-      <span style="font-size: 2.2rem; display: block; margin-bottom: 12px;">🎷</span>
-      <h3 style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 300; margin-bottom: 10px;">No Public Performances Currently Scheduled</h3>
-      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px;">
-        Kevin is currently prioritizing private instruction and community arts leadership with Sustainable Music Northwest.
-      </p>
-      <a href="mailto:kcnortness@gmail.com?subject=Booking%20Inquiry" class="btn btn-outline">Performance / Booking Inquiry</a>
-    </div>
-  </section>
-
-  
-  <!-- Testimonials -->
-  <section class="container" id="reviews">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">Student & Parent Feedback</div>
-        <h2 class="section-title">Community Reviews</h2>
-      </div>
-    </div>
-    
-    <div class="testimonials-wrap">
-      <!-- Card 1 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"Kevin was a fantastic clarinet teacher for our beginner 5th grader, setting her up for success in band by building her confidence and teaching her a strong foundation."</p>
-        <span class="review-author">— Chelsea C.</span>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"He always finds piano music for songs my son wants to learn and is very positive and encouraging. He's helped him progress while following his lead on interests."</p>
-        <span class="review-author">— Nina C.</span>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"Very reliable and skilled. He really helped her improve her playing for the marching band last year and she asked to continue lessons again this year."</p>
-        <span class="review-author">— Jennifer L.</span>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"It is a pleasure having Kevin in our home - my husband and I enjoy listening to their jam sessions and our daughter looks forward to her lessons! Highly recommend!!"</p>
-        <span class="review-author">— Mary C.</span>
-      </div>
-      
-      <!-- Card 5 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"His calm voice and demeanor has been perfect for my son who had NEVER cared for music and struggled with music class in school! Son has made amazing progress within a short time."</p>
-        <span class="review-author">— Mia K.</span>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"Kevin teaches two different horns to my two kids, and is part of why they love playing music! He is a skilled teacher, always meeting them where they're at on a given day."</p>
-        <span class="review-author">— Nick W.</span>
-      </div>
-
-      <!-- Card 7 -->
-      <div class="review-card">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">"Kevin is a terrific music teacher! Easy-going and patient, he also introduces jazz and improvisation into lessons, which is something new to me in music lessons."</p>
-        <span class="review-author">— Grete P.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Intake Form -->
-  <section class="container" id="enroll" style="border-bottom: none;">
-    <div class="intake-layout">
-      <div>
-        <div class="eyebrow">Student Intake</div>
-        <h3 style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 300; margin-bottom: 16px;">Begin Private Instruction</h3>
-        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-          Fill out this form to inquire about lessons in Seattle or Mercer Island ($65 / 45 min). Kevin responds to every inquiry within 24–48 hours.
-        </p>
-      </div>
-
-      <form class="form-grid" onsubmit="event.preventDefault(); alert('Inquiry recorded! In production, this emails kcnortness@gmail.com directly.');">
-        <div class="form-cell">
-          <label>Student Name *</label>
-          <input type="text" placeholder="Your Name" required>
-        </div>
-        <div class="form-cell">
-          <label>Age / Grade</label>
-          <input type="text" placeholder="e.g. 15 / 10th Grade or Adult">
-        </div>
-        <div class="form-cell">
-          <label>Email *</label>
-          <input type="email" placeholder="name@example.com" required>
-        </div>
-        <div class="form-cell">
-          <label>Phone</label>
-          <input type="tel" placeholder="(206) 555-0199">
-        </div>
-        <div class="form-cell">
-          <label>Instrument *</label>
-          <select required>
-            <option value="">Select an instrument...</option>
-            <option value="sax">Tenor / Alto Saxophone</option>
-            <option value="trumpet">Trumpet</option>
-            <option value="clarinet">Clarinet / Bass Clarinet</option>
-            <option value="piano">Acoustic Piano</option>
-            <option value="bass">Bass</option>
-          </select>
-        </div>
-        <div class="form-cell">
-          <label>Location *</label>
-          <select required>
-            <option value="">Select city...</option>
-            <option value="Seattle">Seattle (In-Home)</option>
-            <option value="Mercer Island">Mercer Island (In-Home)</option>
-            <option value="Other">Other Area</option>
-          </select>
-        </div>
-        <div class="form-cell full">
-          <label>Goals &amp; Background</label>
-          <textarea placeholder="Tell me what you'd love to play..."></textarea>
-        </div>
-        <div class="form-cell full">
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;">Send Inquiry ($65 / 45 Min)</button>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Audio Dock -->
-  <div class="floating-player">
+  </article>
+  <article class="band">
     <div>
-      <div style="font-size: 0.88rem; font-weight: 500;">Look-Away Popeye</div>
-      <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brass);">Degenerate Art Ensemble • Saxophone &amp; Bass Clarinet</div>
+      <h3>Nortness/Plummer Duo</h3>
+      <p class="kind">Saxophone and upright bass</p>
+      <p>Jazz standards with Bren Plummer on bass, for small parties, cocktail lounges and small gatherings.</p>
+      <a class="btn" href="#contact" data-for="band" data-group="Nortness/Plummer Duo">Book the duo</a>
     </div>
-    <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--brass); text-transform: uppercase;">
-      Discography Preview
+    <img class="pic1" src="photos/sax-bass-duo.jpg" alt="Kevin Nortness with a saxophone and Bren Plummer with an upright bass" loading="lazy">
+  </article>
+  <article class="band words">
+    <div><h3>The Beatnik Throwdown</h3><p class="kind">Jazz quartet</p></div>
+    <div><p>Original tunes alongside modern jazz.</p><a class="btn" href="#contact" data-for="band" data-group="The Beatnik Throwdown">Book the quartet</a></div>
+  </article>
+</div></section>
+
+<style>
+.les{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.les img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:70% 50%}
+.les p{margin:20px 0}.les .btn{background:var(--wine);border-color:var(--wine);color:var(--shirt)}.les .btn:hover{background:#651a38;border-color:#651a38}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:0 0 30px;align-items:baseline}.facts dt{font-weight:600}.facts dd{margin:0}
+.facts .fee{grid-column:1/-1;font:400 clamp(44px,5vw,64px)/1 "Young Serif",Georgia,serif;margin-bottom:12px}.fee small{font:500 18px "Instrument Sans",sans-serif;margin-left:12px}
+.rev{border-top:2px solid var(--ink);margin-top:clamp(56px,7vw,88px);padding-top:36px}
+.rev h3{font-size:30px;margin-bottom:30px}
+.rev .cols{columns:3 300px;column-gap:48px}
+blockquote{margin:0 0 34px;break-inside:avoid}blockquote footer{margin-top:8px;font-weight:600}
+@media(max-width:800px){.les{grid-template-columns:1fr}}
+</style>
+<section class="pale" id="lessons"><div class="in">
+  <div class="les">
+    <img src="photos/lesson-piano-sax.jpg" alt="Kevin accompanying a young saxophone student from the piano" loading="lazy">
+    <div>
+      <h2>Private lessons in your home</h2>
+      <p>I like to teach from the piano, so every lesson is something we play together. Think of it as a no-pressure rehearsal where I keep sneaking in technique, ear training, theory and a bit of music history.</p>
+      <dl class="facts">
+        <div class="fee">$65<small>for 45 minutes</small></div>
+        <dt>Where</dt><dd>Your home, in Seattle or on Mercer Island</dd>
+        <dt>Instruments</dt><dd>Saxophone, clarinet, trumpet, piano, bass</dd>
+        <dt>Students</dt><dd>Children, teens and adults</dd>
+        <dt>Good for</dt><dd>First-year band, jazz and improvisation, audition prep</dd>
+      </dl>
+      <a class="btn" href="#contact" data-for="lessons">Ask about lessons</a>
     </div>
   </div>
+  <!-- REVIEWS: wording taken from nortness.com/testimonials, some shortened to an excerpt -->
+  <div class="rev"><h3>What families and students say</h3><div class="cols">
+    <blockquote>“During that time, her confidence and skills on both instruments have improved dramatically, and she was able to place into the most competitive ensemble in our high school.”<footer>Mary C.</footer></blockquote>
+    <blockquote>“His calm voice and demeanor has been perfect for my son who had NEVER cared for music and struggled with music class in school!”<footer>Maia K.</footer></blockquote>
+    <blockquote>“The fact that my daughter is motivated to practice the piano (without me asking!) speaks volumes about the positive relationship she has with her music teacher!”<footer>The Hillbergs</footer></blockquote>
+    <blockquote>“Kevin was a fantastic clarinet teacher for our beginner 5th grader, setting her up for success in band by building her confidence and teaching her a strong foundation.”<footer>Chelsea C.</footer></blockquote>
+    <blockquote>“I've been studying piano with him for almost a year now and the breadth of topics we have covered has been exceptional.”<footer>Cameron W.</footer></blockquote>
+    <blockquote>“They talk music, play music, and enjoy the time. As the parent, I love to see the enjoyment of music.”<footer>Rachel F.</footer></blockquote>
+  </div></div>
+</div></section>
 
+<style>
+.grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:34px 24px}
+.grid a{text-decoration:none;display:block}.grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.grid strong{display:block;margin-top:12px;font-weight:600;line-height:1.3}.grid a:hover strong{color:var(--brass);text-decoration:underline}
+.grid span{display:block;font-size:15px;line-height:1.4}.grid i{display:block;font-style:normal;font-size:14px;line-height:1.4;color:var(--soft);margin-top:4px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr);gap:24px 14px}.grid strong{font-size:14px;overflow-wrap:break-word}.grid span{font-size:13px}.grid i{display:none}}
+</style>
+<section id="recordings"><div class="in">
+  <div class="lead" style="margin:0"><h2>Recordings</h2><p>Fifteen releases with me on horns, bass or keys, and often arranging or co-writing. Choose a cover to listen on Bandcamp.</p></div>
+  <ul class="grid" id="covers"></ul>
+</div></section>
+
+<style>
+.bio{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px);align-items:start}
+.bio img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}.bio p{margin-top:20px}
+.also{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;border-top:2px solid var(--ink);margin-top:clamp(56px,7vw,88px);padding-top:36px}
+.also>*:first-child{grid-column:1/-1}.also p{margin-top:8px}
+@media(max-width:800px){.bio,.also{grid-template-columns:1fr}}
+</style>
+<section class="pale" id="about"><div class="in">
+  <div class="bio">
+    <img src="photos/with-upright-bass.jpg" alt="Black and white photo of Kevin outdoors with his upright bass" loading="lazy">
+    <div>
+      <h2>About Kevin</h2>
+      <p>Kevin Nortness is a multi-instrumentalist, composer and audio engineer. He studied composition at Cornish in Seattle and at Portland State University, and completed his training as apprentice to the composer and pianist Andrew Hill.</p>
+      <p>He has worked in Seattle's performing arts since 1993 as a composer, arranger, instrumentalist, music director and sound engineer for theater, dance, film, studio and concert productions. He spent fifteen years as a resident composer and performer with Degenerate Art Ensemble, and has also worked with Teatro ZinZanni, the Moisture Festival and the 14/48 festival.</p>
+      <p>As a teacher he was an instructor at Seattle Drum School from 2006 to 2012 and musical director for Vashon Youth Theater from 2013 to 2016. In 2021 he started Orbit, an after-school band club for high school musicians on Vashon Island.</p>
+      <p>His work as a composer and collaborator has been supported by the NEA, Artist Trust, Meet the Composer, the Jack Straw Foundation, the Mayor's Office of Arts and Cultural Affairs, the Poncho Foundation and the Nesholm Family Foundation.</p>
+      <p>Kevin is founder and executive director of Sustainable Music Northwest, a nonprofit that brings neighbors together through accessible live music and pays professional musicians a fair wage.</p>
+    </div>
+  </div>
+  <div class="pair">
+    <figure><img src="photos/stage-upright-bass.jpg" alt="Kevin playing upright bass on stage beside a singer and a keyboard player" loading="lazy"><figcaption>On upright bass</figcaption></figure>
+    <figure><img src="photos/festival-horns.jpg" alt="Kevin playing in a horn section on an outdoor stage" loading="lazy"><figcaption>In the horn section</figcaption></figure>
+  </div>
+  <div class="also">
+    <h3>Also available</h3>
+    <div><strong>Clinics</strong><p>Visits with school bands and ensembles.</p></div>
+    <div><strong>Arranging</strong><p>Including horn arrangements like those recorded with The Oscillators and The Pulsations.</p></div>
+    <div><strong>Music editing</strong><p>Both audio and sheet music.</p></div>
+  </div>
+</div></section>
+<div class="check" aria-hidden="true"></div>
+
+<style>
+.con{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,90px)}
+.con .big{display:block;font-size:20px;min-height:44px;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}form>.w{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}legend{padding:0 0 8px;font-weight:600}
+fieldset label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 10px;border:2px solid var(--shirt);margin-left:-2px;cursor:pointer;line-height:1.2;font-weight:600}
+fieldset label:first-of-type{margin-left:0}
+fieldset input{position:absolute;opacity:0}fieldset label:has(:checked){background:var(--shirt);color:var(--ink)}fieldset label:has(:focus-visible){outline:3px solid var(--brass);outline-offset:3px}
+.f label{display:block;font-weight:600;margin-bottom:6px}
+.f :is(input,select,textarea){width:100%;min-height:50px;padding:11px 14px;font:16px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--shirt);border:0;border-radius:0;color-scheme:light}
+textarea{min-height:130px!important;resize:vertical;display:block}[hidden]{display:none!important}
+#ready{background:var(--shirt);color:var(--ink);padding:26px}#ready pre{font:16px/1.5 "Instrument Sans",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 20px}#ready .btn.line:hover{background:var(--ink);color:var(--shirt)}
+@media(max-width:800px){.con{grid-template-columns:1fr}}@media(max-width:480px){form{grid-template-columns:1fr}}
+</style>
+<section class="wine" id="contact"><div class="in con">
+  <div>
+    <h2>Get in touch</h2>
+    <p style="margin:20px 0 26px">Email or call me directly, or fill in the form and it will write the email for you.</p>
+    <a class="big" href="mailto:kcnortness@gmail.com">kcnortness@gmail.com</a>
+    <a class="big" href="tel:+12064228926">(206) 422-8926</a>
+  </div>
+  <form id="ask">
+    <fieldset class="w"><legend>What is it about?</legend>
+      <label><input type="radio" id="t-band" name="topic" value="band" checked>Book a band</label>
+      <label><input type="radio" id="t-lessons" name="topic" value="lessons">Private lessons</label>
+      <label><input type="radio" id="t-other" name="topic" value="other">Something else</label>
+    </fieldset>
+    <div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
+    <div class="f"><label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel"></div>
+    <div class="f" data-t="band"><label for="date">Event date</label><input id="date" type="date"></div>
+    <div class="f" data-t="band"><label for="place">Venue or neighborhood</label><input id="place"></div>
+    <div class="f" data-t="band"><label for="kind">Occasion</label><input id="kind" placeholder="Wedding, party, festival"></div>
+    <div class="f" data-t="band"><label for="group">Which band?</label><select id="group"><option>Not sure yet</option><option>Battlestar Kalakala</option><option>The Beatnik Throwdown</option><option>Nortness/Plummer Duo</option></select></div>
+    <div class="f" data-t="lessons"><label for="inst">Instrument</label><select id="inst"><option>Saxophone</option><option>Clarinet</option><option>Trumpet</option><option>Piano</option><option>Bass</option><option>Not sure yet</option></select></div>
+    <div class="f" data-t="lessons"><label for="age">Student's age or grade</label><input id="age"></div>
+    <div class="f w" data-t="lessons"><label for="area">Your neighborhood</label><input id="area"></div>
+    <div class="f w"><label for="msg">Anything else I should know?</label><textarea id="msg"></textarea></div>
+    <div class="w"><button class="btn">Write my email</button></div>
+    <div class="w" id="ready" tabindex="-1" hidden><h3>Your email is ready to send</h3><pre id="text"></pre><div class="go"><a class="btn" id="open">Open in email app</a><button class="btn line" type="button" id="copy">Copy text</button></div><p style="margin-top:16px">If your email app doesn't open, copy the text and send it to kcnortness@gmail.com.</p></div>
+  </form>
+</div></section>
+</main>
+<footer style="padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px"><span>Kevin Nortness, Seattle, Washington</span><a href="#top">Back to top</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Recordings: [cover file, title, artist, Kevin's credits, Bandcamp link]
+const D='https://degenerateartensemble.bandcamp.com/album/';
+const covers=[
+['osc','The Oscillators','The Oscillators','Saxophone, trumpet, arranger, co-composer','https://tramprecords.bandcamp.com/album/the-oscillators'],
+['puls','West Seattle Soul','The Pulsations','Saxophone, arranger, co-composer','https://thepulsations.bandcamp.com/album/west-seattle-soul-the-pulsations-soul-makossa-black-river'],
+['bk','Live at the Skylark','Battlestar Kalakala','Saxophone, composer, arranger','https://battlestarkalakala.bandcamp.com/album/live-at-the-skylark'],
+['gg','The Gadgie Gambit','The Gadgie Gambit','Arranger, producer, saxophone, bass clarinet, bass, trumpet, piano','https://thegadgiegambit.bandcamp.com/album/the-gadgie-gambit'],
+['kissy','Live on Sonarchy Radio','Kissyface','Saxophone','https://thegadgiegambit.bandcamp.com/album/kissyface-live-on-sonarchy-radio'],
+['popeye','Look-Away Popeye','Degenerate Art Ensemble','Saxophone, bass clarinet, co-composer',D+'look-away-popeye'],
+['rs','Razor Stitch','Degenerate Art Ensemble','Saxophone, bass clarinet, co-composer',D+'razor-stitch'],
+['cuckoo','Cuckoo Crow','Degenerate Art Ensemble','Saxophone, bass clarinet, co-composer',D+'cuckoo-crow'],
+['sld','Scream! LionDogs','Degenerate Art Ensemble','Saxophone',D+'scream-liondogs'],
+['skel','Skeleton Flower','Skeleton Flower','Saxophone, bass clarinet, trumpet','https://skeleton-flower.bandcamp.com/album/skeleton-flower'],
+['metro','Metropolis','The Young Composers Collective','Bass clarinet',D+'metropolis'],
+['bshnork','Global Concertos','B’shnorkestra','Saxophone, bass clarinet','https://bshnorkestra.bandcamp.com/album/global-concertos'],
+['jz','Jamczar','Reed Hadley','Producer, arranger, engineer, saxophone, bass, drums, keyboards, clarinet, cello','https://reedhadley.bandcamp.com/album/jamczar'],
+['ks','FUCC the INS','Kultur Shock','Saxophone','https://kulturshock.bandcamp.com/album/fucc-the-ins'],
+['ota','Ota Prota vol. 2','Ota Prota','Trumpet','https://otaprota.bandcamp.com/album/ota-prota-vol-2']];
+$('covers').innerHTML=covers.map(([f,t,a,c,u])=>`<li><a href="${u}"><img src="photos/covers/${f}.jpg" alt="" loading="lazy" width="350" height="350"><strong>${t}</strong><span>${a}</span><i>${c}</i></a></li>`).join('');
+
+const form=$('ask'),topic=()=>form.querySelector('[name=topic]:checked').value;
+const show=()=>{for(const e of form.querySelectorAll('[data-t]'))e.hidden=e.dataset.t!==topic();$('ready').hidden=true};
+form.addEventListener('input',e=>{if(e.target.name==='topic')show();else $('ready').hidden=true});
+for(const a of document.querySelectorAll('[data-for]'))a.addEventListener('click',()=>{$('t-'+a.dataset.for).checked=true;if(a.dataset.group)$('group').value=a.dataset.group;show()});
+show();
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=topic(),v=i=>$(i).value.trim(),d=v('date');
+  const rows={band:[['Date',d&&new Date(d+'T12:00').toLocaleDateString('en-US',{dateStyle:'full'})],['Place',v('place')],['Occasion',v('kind')],['Band',v('group')]],lessons:[['Instrument',v('inst')],['Student',v('age')],['Neighborhood',v('area')]],other:[]}[t].filter(r=>r[1]).map(r=>r.join(': '));
+  const open={band:"I'd like to ask about booking a band for an event.",lessons:"I'd like to ask about private lessons.",other:"I have a question for you."}[t];
+  const body=['Hi Kevin,',open,rows.join('\n'),v('msg'),[v('name'),v('phone')].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
+  const subj={band:'Band booking',lessons:'Private lessons',other:'Question'}[t]+' from '+v('name');
+  $('text').textContent=body;
+  $('open').href='mailto:kcnortness@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
+  $('copy').textContent='Copy text';$('ready').hidden=false;$('ready').focus();
+});
+$('copy').addEventListener('click',()=>navigator.clipboard.writeText($('text').textContent).then(()=>$('copy').textContent='Copied',()=>{getSelection().selectAllChildren($('text'));$('copy').textContent='Text selected, copy it now'}));
+}
+</script>
 </body>
 </html>
